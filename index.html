@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PR4ZZYX STORE - Top Up Mobile Games</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&display=swap');
+
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0d1117, #161b22);
+    color: white;
+    overflow-x: hidden;
+  }
+
+  /* Header Neon */
+  header {
+    text-align: center;
+    padding: 25px;
+    font-size: 28px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #ff0080, #7928ca, #00dbde);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 10px rgba(255,0,128,0.5), 0 0 20px rgba(121,40,202,0.5);
+  }
+
+  /* Marquee / Judul bergerak */
+  .marquee {
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    box-sizing: border-box;
+    border-top: 1px solid #444;
+    border-bottom: 1px solid #444;
+    background: #161b22;
+    padding: 10px 0;
+  }
+  .marquee span {
+    display: inline-block;
+    padding-left: 100%;
+    animation: marquee 15s linear infinite;
+    font-weight: 700;
+    color: #ff0080;
+    font-size: 16px;
+  }
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+  }
+
+  /* Game Grid */
+  .game-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 20px;
+    padding: 20px;
+  }
+
+  /* Game Card */
+  .game-card {
+    background: #1e2229;
+    border-radius: 14px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 0 5px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+  }
+  .game-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #ff0080, 0 0 25px #7928ca;
+    border-color: #ff0080;
+  }
+  .game-card span {
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  /* Subtle floating dots background */
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: float 60s linear infinite;
+    z-index: -1;
+  }
+  @keyframes float {
+    from { transform: translateY(0); }
+    to { transform: translateY(-50px); }
+  }
+</style>
+</head>
+<body>
+
+<header>🎮 PR4ZZYX STORE 🎮</header>
+
+<div class="marquee"><span>🔥 Promo Top Up Terbaru! Dapatkan diamond murah & cepat hanya di PR4ZZYX STORE! 🔥</span></div>
+
+<div class="game-grid" id="mobileGrid"></div>
+
+<script>
+  const waNumber = "6282130752012";
+  const mobileGames = [
+    "Mobile Legends", "Free Fire", "PUBG Mobile", "Call of Duty Mobile",
+    "Genshin Impact", "Roblox", "Clash of Clans", "Clash Royale", 
+    "Brawl Stars", "Arena of Valor", "League of Legends: Wild Rift",
+    "Apex Legends Mobile", "Minecraft PE", "Blood Strike"
+  ];
+
+  const grid = document.getElementById("mobileGrid");
+
+  mobileGames.forEach(game => {
+    const card = document.createElement("div");
+    card.className = "game-card";
+    card.innerHTML = `<span>${game}</span>`;
+    card.onclick = () => {
+      const message = `Halo admin, saya mau top up game: ${game}%0AID/UID saya: __________%0ATolong kirimkan list harga nya ya.`;
+      window.open(`https://wa.me/${waNumber}?text=${message}`, "_blank");
+    };
+    grid.appendChild(card);
+  });
+</script>
+
+</body>
+</html>
